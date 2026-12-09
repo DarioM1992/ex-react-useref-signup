@@ -7,12 +7,26 @@ export function App() {
   const [nomeCompleto, setNomeCompleto] = useState('');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [specializzazione, setSpecializzazione] = useState([]);
-  const [anniEsperienza, setAnniEsperienza] = useState(0);
+  const [specializzazione, setSpecializzazione] = useState('');
+  const [anniEsperienza, setAnniEsperienza] = useState('');
   const [descrizione, setDescrizione] = useState('');
 
-  const submit = (e) => {
-    e.prevent.Default();
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if(
+    nomeCompleto.trim() === '' ||
+    username.trim() === '' ||
+    password.trim() === '' ||
+    specializzazione === '' ||
+    anniEsperienza === '' || Number(anniEsperienza) < 1 ||
+    descrizione.trim() === ''
+  ) {
+    alert('Attenzione! Devi compilare tutti i campi.');
+    return;
+  }
+
+
     console.log(`
       Hai fatto il submit con :
       - Nome completo: ${nomeCompleto};
@@ -27,7 +41,7 @@ export function App() {
 
   return (
     <div>
-      <form>
+      <form onSubmit={handleSubmit}>
         <section>
           <input
            type="text"
@@ -71,15 +85,20 @@ export function App() {
            onChange={(e) => setAnniEsperienza(e.target.value)}
            placeholder="Inserisci anni d'esperienza"
            />
+           <strong style={{color: Number(anniEsperienza) >= 1 ? "#16a34a" : "#dc2626"}}>
+            {anniEsperienza !== '' && Number(anniEsperienza) >= 1
+              ? "Idoneo"
+              : "Non idoneo senza esperienza"}</strong>
         </section>
         <section>
-          <input
+          <textarea
            type="textarea"
            value={descrizione}
            onChange={(e) => setDescrizione(e.target.value)}
            placeholder='Descriviti'
            />
         </section>
+        <button type='submit'>Registrati</button>
       </form>
     </div>
   )
