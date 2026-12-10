@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import './App.css'
 
 export function App() {
@@ -12,7 +12,7 @@ export function App() {
   // const [descrizione, setDescrizione] = useState('');
 
   //VERSIONE MILESTONE 3 CON CAMPI NON CONTROLLATI
-  const nomeCompletoRef = useRef();
+  const nomeRef = useRef();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const specializzazioneRef = useRef();
@@ -37,7 +37,7 @@ export function App() {
 
     console.log(`
       Hai fatto il submit con :
-      - Nome completo: ${nomeCompletoRef.current.value};
+      - Nome completo: ${nomeRef.current.value};
       - Username: ${username};
       - Password: ${password};
       - Specializzazione: ${specializzazioneRef.current.value};
@@ -66,16 +66,39 @@ const isDescriptionValid =
   descrizioneRef.current?.value.trim().length >= 100 &&
   descrizioneRef.current?.value.trim().length <= 1000;
 
+
+  useEffect(() => {
+    nomeRef.current.focus();
+    nomeRef.current.select();
+  },[]);
+
+  const handleReset = () =>  {
+  // Reset dei campi controllati
+  setUsername('');
+  setPassword('');
+
+  // Reset dei campi non controllati
+  nomeRef.current.value = '';
+  specializzazioneRef.current.value = '';
+  anniEsperienzaRef.current.value = '';
+  descrizioneRef.current.value = '';
+};
+
+const scrollToBeginning = () => {
+  document.getElementById('beginning').scrollIntoView({ behavior:'smooth'});
+};
+
   return (
     <div>
+      <h1 id='beginning'>FORM</h1>
       <form onSubmit={handleSubmit}>
         <section>
           <input
            type="text"
-          //  value={nomeCompleto}
-           ref={nomeCompletoRef}
-          //  onChange={(e) => setNomeCompleto(e.target.value)}
-           placeholder='Inserisci nome e cognome...'
+          //  value={nome}
+           ref={nomeRef}
+          //  onChange={(e) => setNome(e.target.value)}
+           placeholder='Inserisci nome ...'
            />
         </section>
         <section>
@@ -166,6 +189,10 @@ const isDescriptionValid =
             </strong>
         </section>
         <button type='submit'>Registrati</button>
+        <button onClick={handleReset}>Reset Form</button>
+        <button type="button" className="freccia-su" onClick={scrollToBeginning}>
+          ↑
+        </button>
       </form>
     </div>
   )
