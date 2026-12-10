@@ -38,6 +38,25 @@ export function App() {
       `)
   }
 
+const letters = "abcdefghijklmnopqrstuvwxyz";
+const numbers = "0123456789";
+const symbols = "!@#$%^&*()-_=+[]{}|;:'\"\\,.<>?/`~";
+
+const isUsernameValid =
+  username.length >= 6 &&
+  [...username].every(char =>
+    letters.includes(char) || numbers.includes(char)
+  );
+
+  const isPasswordValid =
+  password.length >= 8 &&
+  [...password].some(char => letters.includes(char)) &&
+  [...password].some(char => numbers.includes(char)) &&
+  [...password].some(char => symbols.includes(char));
+
+const isDescriptionValid =
+  descrizione.trim().length >= 100 &&
+  descrizione.trim().length <= 1000;
 
   return (
     <div>
@@ -57,6 +76,16 @@ export function App() {
            onChange={(e) => setUsername(e.target.value)}
            placeholder='Username...'
            />
+           {/* <strong>{
+           username.length < 6 
+           ? 'Almeno 6 caratteri' 
+           : !/^[a-zA-Z0-9]+$/.test(username)
+            ? 'Solo caratteri alfanumerici'
+            : 'Username valido' 
+           }</strong> */}
+           <strong style={{ color: isUsernameValid ? "green" : "red" }}>
+            {isUsernameValid ? "Username valido" : "Username non valido"}
+          </strong>
         </section>
         <section>
           <input
@@ -65,6 +94,21 @@ export function App() {
            onChange={(e) => setPassword(e.target.value)}
            placeholder='Password...'
            />
+           {/* <strong>{
+           password.length < 8
+            ? "Almeno 8 caratteri"
+            : !/[a-zA-Z]/.test(password)
+              ? "Deve contenere almeno una lettera"
+              : !/[0-9]/.test(password)
+                ? "Deve contenere almeno un numero"
+                : !/[^a-zA-Z0-9]/.test(password)
+                  ? "Deve contenere almeno un simbolo"
+                  : "Password valida"
+                  }
+           </strong> */}
+           <strong style={{ color: isPasswordValid ? "green" : "red" }}>
+              {isPasswordValid ? "Password valida" : "Password non valida"}
+          </strong>
         </section>
         <section>
           <select
@@ -88,7 +132,9 @@ export function App() {
            <strong style={{color: Number(anniEsperienza) >= 1 ? "#16a34a" : "#dc2626"}}>
             {anniEsperienza !== '' && Number(anniEsperienza) >= 1
               ? "Idoneo"
-              : "Non idoneo senza esperienza"}</strong>
+              : "Non idoneo senza esperienza"
+              }
+              </strong>
         </section>
         <section>
           <textarea
@@ -97,6 +143,16 @@ export function App() {
            onChange={(e) => setDescrizione(e.target.value)}
            placeholder='Descriviti'
            />
+           {/* <strong>{
+           descrizione.trim().length < 100
+           ? "La descrizione deve contenere almeno 100 caratteri"
+           : descrizione.trim().length > 1000
+            ? "La descrizione non può superare i 1000 caratteri"
+            : "Descrizione valida"}
+            </strong> */}
+            <strong style={{ color: isDescriptionValid ? "green" : "red" }}>
+              {isDescriptionValid ? "Descrizione valida" : "Descrizione non valida"}
+            </strong>
         </section>
         <button type='submit'>Registrati</button>
       </form>
