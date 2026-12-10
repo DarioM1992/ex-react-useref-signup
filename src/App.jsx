@@ -1,26 +1,34 @@
-import { useState } from 'react'
+import { useState, useRef } from 'react'
 import './App.css'
 
 export function App() {
 
+// VERSIONE MILESTONE 1 E 2 CON SOLO CAMPI CONTROLLATI
+  // const [nomeCompleto, setNomeCompleto] = useState('');
+  // const [username, setUsername] = useState('');
+  // const [password, setPassword] = useState('');
+  // const [specializzazione, setSpecializzazione] = useState('');
+  // const [anniEsperienza, setAnniEsperienza] = useState('');
+  // const [descrizione, setDescrizione] = useState('');
 
-  const [nomeCompleto, setNomeCompleto] = useState('');
+  //VERSIONE MILESTONE 3 CON CAMPI NON CONTROLLATI
+  const nomeCompletoRef = useRef();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
-  const [specializzazione, setSpecializzazione] = useState('');
-  const [anniEsperienza, setAnniEsperienza] = useState('');
-  const [descrizione, setDescrizione] = useState('');
+  const specializzazioneRef = useRef();
+  const anniEsperienzaRef = useRef();
+  const descrizioneRef = useRef();
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
     if(
-    nomeCompleto.trim() === '' ||
+    nomeCompletoRef.current.value.trim() === '' ||
     username.trim() === '' ||
     password.trim() === '' ||
-    specializzazione === '' ||
-    anniEsperienza === '' || Number(anniEsperienza) < 1 ||
-    descrizione.trim() === ''
+    specializzazioneRef.current.value === '' ||
+    anniEsperienzaRef.current.value === '' || Number(anniEsperienzaRef.current.value) < 1 ||
+    descrizioneRef.current.value.trim() === ''
   ) {
     alert('Attenzione! Devi compilare tutti i campi.');
     return;
@@ -29,12 +37,12 @@ export function App() {
 
     console.log(`
       Hai fatto il submit con :
-      - Nome completo: ${nomeCompleto};
+      - Nome completo: ${nomeCompletoRef.current.value};
       - Username: ${username};
       - Password: ${password};
-      - Specializzazione: ${specializzazione};
-      - Anni d'esperienza: ${anniEsperienza};
-      - descrizione: ${descrizione};
+      - Specializzazione: ${specializzazioneRef.current.value};
+      - Anni d'esperienza: ${anniEsperienzaRef.current.value};
+      - descrizione: ${descrizioneRef.current.value};
       `)
   }
 
@@ -55,8 +63,8 @@ const isUsernameValid =
   [...password].some(char => symbols.includes(char));
 
 const isDescriptionValid =
-  descrizione.trim().length >= 100 &&
-  descrizione.trim().length <= 1000;
+  descrizioneRef.current?.value.trim().length >= 100 &&
+  descrizioneRef.current?.value.trim().length <= 1000;
 
   return (
     <div>
@@ -64,8 +72,9 @@ const isDescriptionValid =
         <section>
           <input
            type="text"
-           value={nomeCompleto}
-           onChange={(e) => setNomeCompleto(e.target.value)}
+          //  value={nomeCompleto}
+           ref={nomeCompletoRef}
+          //  onChange={(e) => setNomeCompleto(e.target.value)}
            placeholder='Inserisci nome e cognome...'
            />
         </section>
@@ -112,9 +121,9 @@ const isDescriptionValid =
         </section>
         <section>
           <select
-           type="radio"
-           value={specializzazione}
-           onChange={(e) => setSpecializzazione(e.target.value)}
+           ref={specializzazioneRef}
+          //  value={specializzazione}
+          //  onChange={(e) => setSpecializzazione(e.target.value)}
            placeholder='Inserisci nome e cognome...'>
             <option value=''>Seleziona una specializzazione</option>
             <option value='Full Stack'>Full Stack</option>
@@ -125,12 +134,13 @@ const isDescriptionValid =
         <section>
           <input
            type="number"
-           value={anniEsperienza}
-           onChange={(e) => setAnniEsperienza(e.target.value)}
+           ref={anniEsperienzaRef}
+          //  value={anniEsperienza}
+          //  onChange={(e) => setAnniEsperienza(e.target.value)}
            placeholder="Inserisci anni d'esperienza"
            />
-           <strong style={{color: Number(anniEsperienza) >= 1 ? "#16a34a" : "#dc2626"}}>
-            {anniEsperienza !== '' && Number(anniEsperienza) >= 1
+           <strong style={{color: Number(anniEsperienzaRef.current?.value) >= 1 ? "#16a34a" : "#dc2626"}}>
+            {anniEsperienzaRef.current?.value !== '' && Number(anniEsperienzaRef.current?.value) >= 1
               ? "Idoneo"
               : "Non idoneo senza esperienza"
               }
@@ -139,8 +149,9 @@ const isDescriptionValid =
         <section>
           <textarea
            type="textarea"
-           value={descrizione}
-           onChange={(e) => setDescrizione(e.target.value)}
+           ref={descrizioneRef}
+          //  value={descrizione}
+          //  onChange={(e) => setDescrizione(e.target.value)}
            placeholder='Descriviti'
            />
            {/* <strong>{
